@@ -6,39 +6,37 @@ export type ThemePref = Mode | 'system';
 // Also read by the inline script in index.html, which sets the theme before first paint.
 export const THEME_KEY = 'hexcalc_theme';
 
-// Hex mirror of the mk-styleguide role tokens (styleguide/tailwind.css). antd needs real colours to
-// derive hover/active shades, so it can't read the CSS variables; keep these in step with the tokens.
+// Hex mirror of the Would? By Marty Warm Workshop theme (styleguide/tailwind.css). antd needs real
+// colours to derive hover/active shades, so it can't read the CSS variables; keep these in step.
 export const palette = {
   light: {
-    link: '#476700', // --color-link (primary-700)
-    bg: '#FFFFFF', // --color-bg
-    surface: '#F7F7F7', // --color-surface (neutral-50)
-    text: '#242424', // --color-text (neutral-950)
-    textMuted: '#6E6E6E', // --color-text-muted (neutral-600)
-    border: '#D9D9D9', // --color-border (neutral-200)
-    danger: '#DC2626', // --color-danger (danger-600)
+    link: '#8F5420',
+    bg: '#F6EFE4',
+    surface: '#FBF7F0',
+    text: '#2A1D15',
+    textMuted: '#6A5545',
+    border: '#E2D3BE',
+    danger: '#A82C24',
   },
   dark: {
-    link: '#BAFF39', // primary-100
-    bg: '#242424', // neutral-950
-    surface: '#383838', // neutral-900
-    text: '#F7F7F7', // neutral-50
-    textMuted: '#C1C1C1', // neutral-300
-    border: '#484848', // neutral-800
-    danger: '#FA7064', // danger-400
+    link: '#E7B57E',
+    bg: '#1C1410',
+    surface: '#2C2019',
+    text: '#F3E9DC',
+    textMuted: '#C4AF9A',
+    border: '#3D2D22',
+    danger: '#F07B72',
   },
 };
 
-// The lime fill is the same in both modes: --color-primary (primary-100) with --color-on-primary text.
-export const lime = {
-  fill: '#BAFF39',
-  hover: '#B0F22F', // primary-200
-  active: '#9AD816', // primary-300
-  onFill: '#242424',
+export const accent = {
+  light: { fill: '#C8843E', hover: '#B47333', active: '#9E6228', onFill: '#24170F' },
+  dark: { fill: '#D9A066', hover: '#E4B07A', active: '#C8843E', onFill: '#24170F' },
 };
 
 export function themeConfig(mode: Mode): ThemeConfig {
   const c = palette[mode];
+  const a = accent[mode];
   return {
     algorithm: mode === 'dark' ? theme.darkAlgorithm : theme.defaultAlgorithm,
     token: {
@@ -47,7 +45,7 @@ export function themeConfig(mode: Mode): ThemeConfig {
       colorLink: c.link,
       // The danger role, so solid danger buttons and error text pass contrast in both modes.
       colorError: c.danger,
-      colorTextLightSolid: mode === 'dark' ? lime.onFill : '#FFFFFF',
+      colorTextLightSolid: mode === 'dark' ? a.onFill : '#FFFFFF',
       colorBgLayout: c.bg,
       colorBgContainer: c.bg,
       colorBgElevated: mode === 'dark' ? c.surface : c.bg,
@@ -58,18 +56,18 @@ export function themeConfig(mode: Mode): ThemeConfig {
       colorBorder: c.border,
       colorBorderSecondary: c.border,
       borderRadius: 10, // --radius-md
-      borderRadiusLG: 16, // --radius-lg
+      borderRadiusLG: 14,
       borderRadiusSM: 6, // --radius-sm
-      fontFamily: "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif",
+      fontFamily: "'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif",
     },
     components: {
-      // Primary buttons are a lime fill with dark text, and every button is a pill.
+      // Primary buttons use the warm amber fill with dark espresso text, and every button is a pill.
       Button: {
-        colorPrimary: lime.fill,
-        colorPrimaryHover: lime.hover,
-        colorPrimaryActive: lime.active,
-        primaryColor: lime.onFill,
-        // The lime overrides above also drive default-button hover; keep that on the link role.
+        colorPrimary: a.fill,
+        colorPrimaryHover: a.hover,
+        colorPrimaryActive: a.active,
+        primaryColor: a.onFill,
+        // Keep default-button hover on the link role.
         defaultHoverColor: c.link,
         defaultHoverBorderColor: c.link,
         defaultActiveColor: c.link,
@@ -79,7 +77,7 @@ export function themeConfig(mode: Mode): ThemeConfig {
         colorError: c.danger,
         colorErrorHover: c.danger,
         colorErrorActive: c.danger,
-        dangerColor: mode === 'dark' ? lime.onFill : '#FFFFFF',
+        dangerColor: mode === 'dark' ? a.onFill : '#FFFFFF',
         primaryShadow: 'none',
         borderRadius: 9999,
         borderRadiusLG: 9999,
@@ -87,11 +85,11 @@ export function themeConfig(mode: Mode): ThemeConfig {
       },
       // Cards sit on the surface colour with a 1px border instead of a shadow.
       Card: { colorBgContainer: c.surface },
-      Layout: { headerBg: c.bg, bodyBg: c.bg },
-      // The selected segment uses the lime fill, like the primary action.
+      Layout: { headerBg: c.surface, bodyBg: c.bg },
+      // The selected segment uses the warm amber fill, like the primary action.
       Segmented: {
-        itemSelectedBg: lime.fill,
-        itemSelectedColor: lime.onFill,
+        itemSelectedBg: a.fill,
+        itemSelectedColor: a.onFill,
         trackBg: c.surface,
       },
     },

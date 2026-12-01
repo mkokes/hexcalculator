@@ -6,12 +6,18 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#F6EFE4" />
     <meta
       name="description"
       content="Calculate hexagon patterns and epoxy requirements for tabletops"
     />
     <title>Hexagon Tabletop Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Chango&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap"
+    />
     <script>
       // Apply the saved or system theme before first paint (key matches THEME_KEY in src/theme.ts).
       try {
@@ -22,7 +28,7 @@
         document.documentElement.dataset.theme = t;
         // Browser chrome follows the chosen mode; useThemeMode keeps it in step afterwards.
         document.querySelector('meta[name="theme-color"]').content =
-          t === 'dark' ? '#242424' : '#FFFFFF';
+          t === 'dark' ? '#1C1410' : '#F6EFE4';
       } catch (e) {}
     </script>
   </head>

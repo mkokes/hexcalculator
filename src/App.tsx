@@ -754,14 +754,12 @@ const HexagonCalculator: React.FC<Props> = ({ themePref, onThemePrefChange }) =>
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Header className="app-header">
-        <Space orientation="vertical" size="small">
-          <Title level={2} style={{ margin: 0 }}>
-            <AppstoreOutlined /> Hexagon Tabletop Calculator
-          </Title>
-          <Text type="secondary">
-            Design your perfect hexagonal pattern for woodworking projects
-          </Text>
-        </Space>
+        <div className="brand">
+          <span className="brand__title">HexCalc</span>
+          <a className="brand__tag" href="https://wouldbymarty.com/">
+            Would? By Marty
+          </a>
+        </div>
         <Segmented<ThemePref>
           aria-label="Color theme"
           value={themePref}
@@ -776,6 +774,14 @@ const HexagonCalculator: React.FC<Props> = ({ themePref, onThemePrefChange }) =>
 
       <Content className="app-content">
         <div style={{ maxWidth: 1400, margin: '0 auto' }}>
+          <div style={{ marginBottom: 24 }}>
+            <Title level={2} style={{ margin: 0 }}>
+              <AppstoreOutlined /> Hexagon Tabletop Calculator
+            </Title>
+            <Text type="secondary">
+              Design your perfect hexagonal pattern for woodworking projects
+            </Text>
+          </div>
           <Row gutter={[24, 24]}>
             {/* Left Column - Inputs */}
             <Col xs={24} lg={8}>

@@ -13,8 +13,8 @@ export default defineConfig({
         name: 'Hexagon Tabletop Calculator',
         short_name: 'HexCalc',
         description: 'Calculate hexagon patterns and epoxy requirements for tabletops',
-        theme_color: '#ffffff',
-        background_color: '#ffffff',
+        theme_color: '#1C1410',
+        background_color: '#1C1410',
         display: 'standalone',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
@@ -30,7 +30,7 @@ export default defineConfig({
       },
     }),
   ],
-  base: '/hexcalculator/',
+  base: '/',
   server: {
     port: 3000,
     open: true,

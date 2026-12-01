@@ -26,11 +26,22 @@ body {
   font-family: var(--font-body);
 }
 
+/* Subtle paper/wood grain over the workshop UI. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 #root {
   width: 100%;
 }
 
-/* Poppins for headings, Inter for everything else. */
+/* Fraunces for headings, Montserrat for everything else. */
 h1,
 h2,
 h3,
@@ -49,12 +60,39 @@ h4,
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 0.75rem;
   height: auto;
-  padding: 24px clamp(16px, 4vw, 50px);
+  padding: 0.75rem 1.25rem;
   line-height: 1.5;
-  background: var(--color-bg);
+  background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.brand__title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.brand__tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.brand__tag:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .app-content {
