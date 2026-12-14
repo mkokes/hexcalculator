@@ -25,6 +25,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
+          # node-gyp 13.2.0 requires ^22.22.2 || ^24.15.0 || >=26.0.0;
+          # the bare '24' float tracks the latest 24.x, which satisfies >=24.15.0.
           node-version: '24'
 
       - name: Enable Corepack
