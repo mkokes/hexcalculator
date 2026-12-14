@@ -47,7 +47,11 @@
     "vite": "^8.4.1",
     "vite-plugin-pwa": "^2.0.0"
   },
+  "engines": {
+    "node": ">=22"
+  },
   "resolutions": {
-    "glob@npm:^11.0.1": "^14.0.6"
+    "glob@npm:^11.0.1": "^14.0.6",
+    "node-gyp@npm:latest": "^13.2.0"
   }
 }
