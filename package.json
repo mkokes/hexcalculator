@@ -51,7 +51,7 @@
     "node": ">=22"
   },
   "resolutions": {
-    "glob@npm:^11.0.1": "^14.0.6",
+    "glob@npm:^11.0.1": "^14.0.9",
     "node-gyp@npm:latest": "^13.2.0"
   }
 }
